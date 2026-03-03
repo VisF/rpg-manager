@@ -1,24 +1,23 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { useEffect } from 'react';
+import { initDatabase } from '../insfrastructure/database/migrations/migrations';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+
+  useEffect(() => {
+    const setup = async () => {
+      await initDatabase();
+      console.log("Base inicializada");
+    };
+
+    setup();
+  }, []);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="npc/index" options={{ title: 'NPCs' }} />
+      <Stack.Screen name="npc/create" options={{ title: 'Crear NPC' }} />
+    </Stack>
   );
 }
