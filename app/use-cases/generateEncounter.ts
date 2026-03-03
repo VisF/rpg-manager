@@ -63,7 +63,10 @@ export async function generateEncounter(input: GenerateEncounterInput): Promise<
   const type = input.type ?? 'combat';
 
   // Calcula el presupuesto de XP para el encuentro
-  const xpPerPlayer = XP_BY_LEVEL[input.partyLevel]?.[difficulty] ?? 100;
+  const xpByDifficulty = XP_BY_LEVEL[input.partyLevel] ?? XP_BY_LEVEL[1];
+  const xpPerPlayer = Math.floor(
+    xpByDifficulty.medium * DIFFICULTY_XP_MULTIPLIERS[difficulty]
+  );
   const totalXpBudget = xpPerPlayer * input.partySize;
 
   // Calcula el CR aproximado del encuentro
@@ -100,7 +103,7 @@ export async function generateEncounterWithMonsters(
   const encounter = await generateEncounter(input);
 
   // Obtiene monstruos disponibles
-  const availableMonsters = await monsterRepository.getAll();
+  const availableMonsters = await monsterRepository.findAll();
 
   if (availableMonsters.length === 0) {
     console.warn('No hay monstruos disponibles para poblar el encuentro');

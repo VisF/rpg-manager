@@ -202,7 +202,6 @@ export class EncounterService {
    * Calcula el XP total de un encuentro basándose en los monstruos
    */
   async calculateTotalXP(encounterId: number): Promise<number> {
-    const monsters = await this.getEncounterMonsters(encounterId);
     // TODO: Implementar cálculo de XP basado en CR de los monstruos
     // Esto requeriría una tabla de conversión CR -> XP
     return 0;
